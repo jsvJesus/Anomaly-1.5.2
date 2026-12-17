@@ -48,19 +48,16 @@ typename MEMORY_ALLOCATOR::const_pointer MEMORY_ALLOCATOR::address		(const_refer
 }
 
 TEMPLATE_SPECIALIZATION
-typename MEMORY_ALLOCATOR::pointer MEMORY_ALLOCATOR::allocate			(size_type const n, void const* const p=0) const
+typename MEMORY_ALLOCATOR::pointer MEMORY_ALLOCATOR::allocate(
+	size_type const n, void const* const p) const
 {
-	pointer			result = (pointer)call_allocator(p,n*sizeof(T));
-	if (!n)
-		result		= (pointer)call_allocator(p,1*sizeof(T));
-
-	return			(result);
+	return (pointer)call_allocator(p, (n ? n : 1) * sizeof(T));
 }
 
 TEMPLATE_SPECIALIZATION
-char *MEMORY_ALLOCATOR::__charalloc										(size_type const n)
+char* MEMORY_ALLOCATOR::__charalloc(size_type const n)
 {
-	return 			((char _FARQ *)allocate(n));
+	return reinterpret_cast<char*>(allocate(n));
 }
 
 TEMPLATE_SPECIALIZATION
